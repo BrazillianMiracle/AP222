@@ -1,0 +1,289 @@
+/* Importação da Fonte e do Ícone Google */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Cores */
+    --color-primary: #1E88E5; /* Azul Profissional */
+    --color-secondary: #C8E6C9; /* Verde Menta Suave (Esperança/Alívio) */
+    --color-text-dark: #37474F;
+    --color-text-light: #ECEFF1;
+    --color-footer: #FFCC80; /* Laranja Claro (Rodapé) */
+    --color-status-perdido: #E57373; /* Vermelho Suave */
+    --color-status-encontrado: #4CAF50; /* Verde Encontrado */
+    --color-bg-light: #F9F9F9;
+    --color-white: #FFFFFF;
+
+    /* Sombra */
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- CABEÇALHO (BANNER SUPERIOR) --- */
+.main-header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 15px 0;
+    box-shadow: var(--shadow-light);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.logo h1 **strong** {
+    color: var(--color-secondary); /* Destaque na cidade */
+}
+
+/* Navegação */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 5px;
+}
+
+.main-nav a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+}
+
+/* Área do Usuário */
+.user-area button {
+    padding: 8px 15px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-login {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+.btn-cadastrar {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.btn-google {
+    background: none;
+    border: 2px solid var(--color-secondary);
+    color: var(--color-white);
+    padding: 5px 10px;
+    border-radius: 50%; /* Faz o botão ser redondo */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em; /* Aumenta o tamanho do símbolo */
+}
+
+.user-area button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.main-content {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.main-content h2 {
+    font-size: 2.5em;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+}
+
+.main-content .subtitle {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: var(--color-text-dark);
+}
+
+/* --- ESTRUTURA DOS ANÚNCIOS (GRID) --- */
+.ad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.ad-card {
+    background-color: var(--color-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+/* EFEITO HOVER AVANÇADO */
+.ad-card:hover {
+    transform: translateY(-8px) scale(1.02); /* Leve subida e pequeno aumento */
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary);
+}
+
+.ad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--color-secondary);
+    border-bottom: 2px solid #B2DFDB;
+}
+
+.ad-card.perdido .ad-header {
+    background-color: #FFCDD2; /* Tom de rosa/vermelho para urgência */
+}
+
+.ad-card.encontrado .ad-header {
+    background-color: #DCEDC8; /* Tom de verde/menta para alívio */
+}
+
+.ad-header h3 {
+    font-size: 1.2em;
+    color: var(--color-text-dark);
+    font-weight: 700;
+}
+
+.status-tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+.ad-card.perdido .status-tag {
+    background-color: var(--color-status-perdido);
+}
+
+.ad-card.encontrado .status-tag {
+    background-color: var(--color-status-encontrado);
+}
+
+.ad-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.ad-body img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+.ad-body h4 {
+    font-size: 1.4em;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+}
+
+.ad-body p {
+    font-size: 0.95em;
+    color: #616161;
+}
+
+.ad-body p **strong** {
+    color: #455A64;
+}
+
+.ad-footer {
+    padding: 15px;
+    text-align: right;
+    border-top: 1px solid #eee;
+}
+
+.btn-details {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-details:hover {
+    background-color: #1565C0; /* Tom mais escuro do azul */
+}
+
+/* Botão Carregar Mais */
+.load-more {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loadMoreBtn {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#loadMoreBtn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* --- RODAPÉ --- */
+.main-footer {
+    background-color: var(--color-footer); /* Faixa Laranja Claro */
+    color: var(--color-text-dark);
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9em;
+}
+
+.main-footer **strong** {
+    font-weight: 700;
+}
